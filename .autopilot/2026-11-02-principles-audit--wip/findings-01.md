@@ -1,0 +1,16 @@
+# Находки T01 — проектирование БД (вердикт агента: в основном)
+
+STRENGTHS: деньги только Integer *_cents (models.py:178-193,270-282,351-353,570); UUID String(36) PK, Dictionary UNIQUE(code) (models.py:309-311), UNIQUE(device_id, seq) (models.py:363,553); NAMING_CONVENTION (models.py:25-31); частичный уникальный индекс кода среди активных с sqlite_where/postgresql_where (models.py:158-166); append-only на триггерах в обоих диалектах (db.py:48-100; 0001_initial_schema.py:58-63; 0027:364-370); переносимая дата дня coalesce(business_date, substr(created_at,1,10)) (reports.py:56-78); PRAGMA только для SQLite (db.py:113-131); частичные индексы unsynced в модели и миграции 0020 (models.py:370-375,557-562); raw SQL 0.
+
+FINDINGS:
+- T01-01 средняя FK: operations.sale_id/batch_id/author_id, cash_movements.sale_id/author_id, sales.author_id, device_tokens.user_id — ForeignKey в модели, в миграциях голые колонки, даже на PG. models.py:389-399,435-437,534-536,690-692; 0004_sales_customers.py:72-82; 0017_users_and_author_id.py:56-64. Fix: миграция op.create_foreign_key только для postgresql. M
+- T01-02 средняя индекс: batches.warehouse_id без индекса, а по нему фильтры/JOIN остатков. models.py:273; 0008_batches.py:79; services/batches.py:58-61,109,150-151. Fix: индекс (warehouse_id, product_id). S
+- T01-03 низкая индекс: operations/cash_movements нет индекса под ORDER BY created_at, seq и фильтр currency. models.py:361-376,551-563; ledger.py:360; dashboard.py:185-186; finance.py:30,255,297. Fix: (created_at, seq), (currency, created_at). S
+- T01-04 средняя CHECK: единственный CheckConstraint — customer_contacts.kind (0015, models.py:493); нет CHECK(quantity>=0) у batches, currency/role только Python allow-list. models.py:202,292,573,633. Fix: CHECK quantity>=0, currency IN, role IN; сверка rebuild_stock. M
+- T01-05 низкая ON DELETE: ни у одного FK нет ondelete; user_warehouses (replace-on-save) — models.py:651-652; 0029_user_warehouses.py:35-37. Fix: CASCADE на user_warehouses. S
+- T01-06 низкая 1НФ/JSON: Dictionary.catalogs — JSON-массив кодов (M:N в ячейке), фильтр/счётчики перебором в Python, без схемы. models.py:315; catalogs.py:88-91,180; scripts/import_catalogs.py:9-13. Fix: таблица dictionary_catalogs или кэш, проверка формата при импорте. M
+- T01-07 низкая JSON-валидация: Operation.payload читается (op.payload or {}).get без версии/схемы; rubric_overrides.json грузится при импорте модуля без валидации. models.py:384; reports.py:231; rubrics.py:78-84,88-89. Fix: ключ "v" + TypedDict/Pydantic при чтении; проверка структуры overrides. S
+- T01-08 низкая 2НФ/повторяющиеся группы: 9 колонок цен (3 вида × RUB/UAH/EUR) в products; created_by-снимок рядом с author_id. models.py:178-193,449,529; core CARD_PRICE_FIELDS. Fix: product_prices при 4-й валюте; created_by оставить. L
+
+ACCEPTABLE: даты String ISO UTC (models.py:1-5,274-276); name_lc/search_lc теневые колонки для кириллицы (models.py:198-200,473); Integer-флаги (models.py:294,635,728); кэш quantity + rebuild_stock (models.py:201-202,290-292); мягкое удаление (models.py:205-206,233-234); sync_state singleton (models.py:721); reverses_op_id без FK, согласовано (models.py:405-429).
+STATS: 15 таблиц, 30 миграций 0001-0029, 8 сервисов выборочно, CHECK 1, JSON-колонок 2, JSON-файлов 2, SQLite-специфичного SQL 0.
