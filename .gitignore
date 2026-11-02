@@ -51,3 +51,4 @@ requirements-locked.txt
 # is committed. See docs/RELEASE.md.
 *.key
 minisign.key
+.autopilot/serve.*
