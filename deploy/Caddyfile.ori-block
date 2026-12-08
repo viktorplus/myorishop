@@ -13,6 +13,11 @@ ori.viktorplus.com {
     }
     respond @scanner 404
 
+    # Legacy offline upload / sync: no offline clients since 2026-09-27; the upload path
+    # ignored the caller's role and warehouses (finding A, reports/2026-12-08-modernization-plan.md §3.4).
+    @legacy_offline path /api/offline/* /api/sync/*
+    respond @legacy_offline 404
+
     header {
         Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
         X-Content-Type-Options nosniff
