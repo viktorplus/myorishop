@@ -13,7 +13,7 @@ window.STATE =
   "skillDir": "C:/Users/Admin/.claude/skills/autopilot",
   "baseCommit": "d7af43f",
   "startedAt": "2026-12-08T01:50:00+01:00",
-  "updatedAt": "2026-12-08T02:02:06+01:00",
+  "updatedAt": "2026-12-08T02:13:35+01:00",
   "finishedAt": null,
   "stages": [
     {
@@ -43,12 +43,14 @@ window.STATE =
     },
     {
       "id": "plan",
-      "status": "active",
-      "startedAt": "2026-12-08T01:59:46+01:00"
+      "status": "done",
+      "startedAt": "2026-12-08T01:59:46+01:00",
+      "finishedAt": "2026-12-08T02:10:39+01:00"
     },
     {
       "id": "build",
-      "status": "pending"
+      "status": "active",
+      "startedAt": "2026-12-08T02:10:39+01:00"
     },
     {
       "id": "review",
@@ -60,9 +62,9 @@ window.STATE =
     }
   ],
   "requirements": {
-    "total": 43,
+    "total": 44,
     "done": 0,
-    "inTicket": 43,
+    "inTicket": 44,
     "inSpec": 0,
     "placeholder": 0,
     "deferred": 0,
@@ -113,6 +115,7 @@ window.STATE =
         "G41",
         "G42",
         "G43",
+        "G44",
         "R35i",
         "R36i",
         "R37i"
@@ -124,7 +127,8 @@ window.STATE =
       ],
       "review": "нет",
       "model": "сильная",
-      "status": "pending",
+      "status": "in-progress",
+      "startedAt": "2026-12-08T02:10:41+01:00",
       "retries": 0,
       "repairs": 0
     }
@@ -157,9 +161,13 @@ window.STATE =
     "2026-12-08T02:01:00+01:00",
     "2026-12-08T02:01:14+01:00",
     "2026-12-08T02:02:05+01:00",
-    "2026-12-08T02:02:06+01:00"
+    "2026-12-08T02:02:06+01:00",
+    "2026-12-08T02:10:39+01:00",
+    "2026-12-08T02:10:41+01:00",
+    "2026-12-08T02:13:33+01:00",
+    "2026-12-08T02:13:35+01:00"
   ],
-  "rev": 14,
+  "rev": 18,
   "waiting": null,
   "waits": [],
   "log": [
@@ -241,6 +249,32 @@ window.STATE =
     },
     {
       "t": "2026-12-08T02:02:06+01:00",
+      "k": "gate",
+      "g": "G3",
+      "ok": true,
+      "problems": 0
+    },
+    {
+      "t": "2026-12-08T02:10:39+01:00",
+      "k": "stage",
+      "id": "build",
+      "act": "start"
+    },
+    {
+      "t": "2026-12-08T02:10:41+01:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-12-08T02:13:33+01:00",
+      "k": "tickets",
+      "n": 1
+    },
+    {
+      "t": "2026-12-08T02:13:35+01:00",
       "k": "gate",
       "g": "G3",
       "ok": true,
@@ -449,6 +483,11 @@ window.STATE =
       "status": "in-ticket"
     },
     {
+      "id": "G44",
+      "text": "«простоту не следует понимать убрать полезных функционал который уже есть … речь идет о сложностях которые не выдерживают критики по принципу польза / цена»",
+      "status": "in-ticket"
+    },
+    {
       "id": "R35i",
       "text": "(подразумевается) переход не теряет живые данные на s1 (PostgreSQL, журнал операций)",
       "status": "in-ticket"
@@ -469,7 +508,7 @@ window.STATE =
       "ok": true,
       "at": "2026-12-08T01:59:41+01:00",
       "open": 0,
-      "total": 43
+      "total": 44
     },
     "G2": {
       "ok": true,
@@ -480,7 +519,7 @@ window.STATE =
     },
     "G3": {
       "ok": true,
-      "at": "2026-12-08T02:02:06+01:00",
+      "at": "2026-12-08T02:13:35+01:00",
       "problems": 0
     }
   },

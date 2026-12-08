@@ -22,6 +22,8 @@ MUST_MENTION = {
     "карта": r"2026-12-08-project-map\.html",
     "этапы": r"\bP7\b",
     "needs verification": r"needs verification",
+    "опись функций старой версии (G44)": r"[Оо]пись функций",
+    "дата операции задним числом": r"задним числом",
 }
 failures = []
 
