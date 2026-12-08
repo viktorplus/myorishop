@@ -161,20 +161,24 @@ Architecture not yet mapped. Follow existing patterns found in the codebase.
 No project skills found. Add skills to any of: `.claude/skills/`, `.agents/skills/`, `.cursor/skills/`, `.github/skills/`, or `.codex/skills/` with a `SKILL.md` index file.
 <!-- GSD:skills-end -->
 
-<!-- GSD:workflow-start source:GSD defaults -->
+## Workflow
 
-## GSD Workflow Enforcement
+GSD is no longer used (owner, 2026-12-08: «отказываемся от dsg используем автопилот»). Large work runs through
+`/autopilot` (`.autopilot/`); small fixes are a plain session that first reads `.autopilot/PROGRESS.md`.
 
-Before using Edit, Write, or other file-changing tools, start work through a GSD command so planning artifacts and execution context stay in sync.
+## New version (decided 2026-12-08)
 
-Use these entry points:
-
-- `/gsd-quick` for small fixes, doc updates, and ad-hoc tasks
-- `/gsd-debug` for investigation and bug fixing
-- `/gsd-execute-phase` for planned phase work
-
-Do not make direct repo edits outside a GSD workflow unless the user explicitly asks to bypass it.
-<!-- GSD:workflow-end -->
+- This project (FastAPI + HTMX) is **not rebuilt**: it stays live with no new features until the new version's
+  stage P7. The new version is written alongside, in `E:\dev\web\myorishop-v2`, with its own database.
+- Plan and owner decisions: `reports/2026-12-08-modernization-plan.md` (§8 stages P0–P7, §11 decisions, all
+  recommendations accepted 2026-12-08). New version stack: Django + DRF + PostgreSQL + React/Vite on the skeleton
+  of `C:\ich\project\rental`; the stack sections above describe THIS (old) project only.
+- Simplicity rule: cut only complexity that fails a benefit/cost check; never drop a working useful feature
+  (features to carry over: §7.0 of the plan).
+- A code input field never auto-advances; only Enter / button submits it.
+- Known hole in this version: `/api/offline/login` + `/api/offline/upload` (`app/routes/offline.py`,
+  `app/services/merge.py`) let any logged-in user post operations for any warehouse. Closed at the Caddy proxy
+  on s1 since 2026-12-08 (`/api/offline/*`, `/api/sync/*` → 404, `deploy/Caddyfile.ori-block`); code unchanged.
 
 <!-- GSD:profile-start -->
 
